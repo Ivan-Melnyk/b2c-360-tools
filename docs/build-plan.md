@@ -15,6 +15,8 @@ Tracks what must be in place before implementation (code) begins. Complements [`
 
 Ordered plan for v1 (**Sandbox only, Script API only, BM context only, same-instance only**). TDD per [0009](architecture/0009-testing-strategy.md): for each unit of scope, the tests come first, derived from the confirmed requirements / ADR decisions it covers, then the implementation to satisfy them. Phases are ordered by dependency — a later phase builds on what an earlier one produced. Nothing here is a scope change; if a step seems to need something not in an Accepted ADR, that's a design conversation, not a workaround.
 
+**Standing rule (every phase):** when a phase lands a user-visible feature — including any item later pulled back in from [`backlog.md`](backlog.md) — update [`../README.md`](../README.md) in the same change so its Scope and feature list stay true to what the code does ([CLAUDE.md](../CLAUDE.md) working conventions).
+
 ### Blocked-on-owner decisions (resolve before or during Phase 1)
 
 - [x] **Frontend framework + build toolchain** — **React + Tailwind CSS v4, built with Vite; Playwright + Vitest for tests.** Decided and Accepted in [0010](architecture/0010-console-frontend-stack.md) (2026-08-31). Build integration: Vite emits hashed assets into `cartridge/static/default/b2c360-console/` + a `manifest.json` that `B2C360Console-Start` reads to render the `<script>`/`<link>` tags. Two non-blocking build-time details stay open in 0010 (BM inline-script/CSP check — Phase 0; `react-router` vs hand-rolled router).
@@ -84,6 +86,6 @@ Build inner-to-outer so each layer's tests can run against real dependencies bel
 
 ### Phase 9 — Docs & release prep
 
-- [ ] Fill in `README.md` (install, enable on an instance, the BM permission, the governance model, the CLI commands). Keep it public-safe — placeholder hostnames/credentials only.
+- [ ] Final `README.md` pass — install, enable on an instance, the BM permission, the governance model, the CLI commands; drop the "discovery / no code yet" framing entirely. Public-safe: placeholder hostnames/credentials only. (This is the final reconciliation — the standing rule above means the README has been kept current phase by phase, not left to here.)
 - [ ] Cross-check every ADR's "still open / pre-build" note is resolved or explicitly re-deferred; update `requirements.md` where build revealed a clarification.
 - [ ] Confirm `LICENSE` (verbatim Apache-2.0) + `NOTICE` are present and unmodified; every `package.json` declares `"license": "Apache-2.0"`; source files carry `SPDX-License-Identifier: Apache-2.0` headers ([0011](architecture/0011-license-apache-2.0.md)). No published npm package, no hosted doc site for v1.
