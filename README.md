@@ -2,23 +2,45 @@
 
 A suite of developer tools for Salesforce B2C Commerce Cloud (SFCC), delivered from a single cartridge.
 
-The first tool lets a developer write and execute server-side code (Script API, SCAPI Hooks, Jobs, and more) against any SFCC instance on the fly, without deploying it to a cartridge first.
+The first tool lets a developer write server-side **Script API** code and run it against a
+**sandbox** instance on demand — from inside Business Manager, without deploying a cartridge
+first. What a snippet is allowed to do (database writes, Service Framework calls, job
+triggering, log level) is governed per instance through custom site preferences, with an
+instance-wide kill switch.
 
 ## Status
 
-🚧 **Discovery phase.** No code yet — see [`docs/requirements.md`](docs/requirements.md) for what's decided and what's still open, [`docs/architecture/`](docs/architecture/) for architecture decision records, [`docs/backlog.md`](docs/backlog.md) for scope deliberately deferred out of v1, and [`docs/build-plan.md`](docs/build-plan.md) for what has to be ready before code build starts.
+🚧 **Discovery / design phase — no code yet.** See [`docs/requirements.md`](docs/requirements.md)
+for what's decided, [`docs/architecture/`](docs/architecture/) for the ADRs, and
+[`docs/build-plan.md`](docs/build-plan.md) for the pre-implementation checklist and build
+sequence.
 
-v1 is narrower than the full vision above: **Sandbox only, Script API only, Business Manager context only, same-instance only** — see [`docs/backlog.md`](docs/backlog.md) for everything else (other environments, execution modes, Site-context rendering, cross-instance targeting) and why each was deferred.
+## Scope (v1)
+
+**Sandbox only · Script API only · Business Manager context only · same-instance only.**
+
+- Runs a snippet by `eval()`-ing it in the console request's own app context — no separate
+  execution endpoint, no cartridge upload per run.
+- Every execution re-checks the caller is an authenticated Business Manager user, validates a
+  CSRF token, and wraps the snippet in an engine-controlled transaction.
+- Any blocked operation is reported back in the result, never silently dropped.
+- A Business Manager module manages the governance settings; metadata is deployed to the
+  sandbox with the official `b2c` CLI.
+
+The broader design — other environments, more execution surfaces (SCAPI hooks, jobs,
+services), storefront-context rendering, cross-instance targeting — is deferred, with the
+research preserved. See [`docs/backlog.md`](docs/backlog.md) for each item and why it's not
+in v1.
 
 ## Project structure
 
-- `docs/requirements.md` — living requirements spec
-- `docs/architecture/` — architecture decision records (ADRs)
-- `docs/backlog.md` — scope deferred out of v1, with design/research preserved for later
-- `docs/build-plan.md` — pre-implementation checklist (UX/UI designs, architecture diagram, sequence diagrams)
-- `docs/tooling-recommendations.md` — Claude Code tooling (MCP servers, hooks, skills) for working in this repo, and what's configured
+- `docs/requirements.md` — living requirements spec ("what")
+- `docs/architecture/` — architecture decision records ("why"), plus the structural overview and console sequence diagrams
+- `docs/backlog.md` — scope deferred out of v1, with design/research preserved
+- `docs/build-plan.md` — pre-implementation checklist and the phased build sequence
+- `docs/tooling-recommendations.md` — MCP servers, hooks, and skills configured for this repo
 
-(Source layout — app, agent cartridge, CLI — will be added once the architecture decisions below are settled.)
+(Source layout — cartridge, CLI, frontend — is added once implementation begins.)
 
 ## License
 

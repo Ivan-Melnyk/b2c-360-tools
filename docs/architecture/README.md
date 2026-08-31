@@ -18,4 +18,4 @@ Not ADRs, but kept in sync with them (both required by [`../build-plan.md`](../b
 | [0008](0008-local-development-workflow.md) | Local development workflow | Accepted |
 | [0009](0009-testing-strategy.md) | Testing strategy | Accepted |
 | [0010](0010-console-frontend-stack.md) | Console frontend stack (React + Tailwind + Vite) | Accepted |
-| [0011](0011-license-apache-2.0.md) | Adopt the Apache License 2.0 | Proposed |
+| [0011](0011-license-apache-2.0.md) | Adopt the Apache License 2.0 | Accepted |

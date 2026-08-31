@@ -1,7 +1,7 @@
 # 0011: Adopt the Apache License 2.0
 
 ## Status
-Proposed — reverses the "no license / all rights reserved" position recorded in [`../requirements.md`](../requirements.md) (Round 6 discovery) and echoed in [CLAUDE.md](../../CLAUDE.md) and [`../build-plan.md`](../build-plan.md) Phase 9. Those statements are updated to point here.
+Accepted (owner sign-off, 2026-08-31). Reverses the "no license / all rights reserved" position recorded in [`../requirements.md`](../requirements.md) (Round 6 discovery) and echoed in [`../build-plan.md`](../build-plan.md) Phase 9. Those statements are updated to point here. `LICENSE` + `NOTICE` are on both `main` and `dev`; GitHub reports the repo as Apache-2.0.
 
 ## Context
 Round 6 discovery settled licensing as: **no `LICENSE` file, all rights reserved by default** — the repo would be public/source-visible but not licensed for reuse ([`../requirements.md`](../requirements.md)). That was a deliberate "look, don't reuse" stance, not an oversight.
