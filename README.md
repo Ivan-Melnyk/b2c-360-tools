@@ -12,3 +12,9 @@ backlog, and the pre-implementation build plan all live on `dev`
 ([`docs/`](https://github.com/Ivan-Melnyk/b2c-360-tools/tree/dev/docs)).
 
 `main` gets its first real content once there's a stable cut worth using.
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE) — see [`NOTICE`](NOTICE).
+
+Copyright 2026 Ivan Melnyk.
