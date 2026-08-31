@@ -19,3 +19,9 @@ v1 is narrower than the full vision above: **Sandbox only, Script API only, Busi
 - `docs/tooling-recommendations.md` — Claude Code tooling (MCP servers, hooks, skills) for working in this repo, and what's configured
 
 (Source layout — app, agent cartridge, CLI — will be added once the architecture decisions below are settled.)
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE) — see [`NOTICE`](NOTICE) and [ADR 0011](docs/architecture/0011-license-apache-2.0.md).
+
+Copyright 2026 Ivan Melnyk.
