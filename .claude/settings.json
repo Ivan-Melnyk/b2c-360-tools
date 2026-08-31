@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/commit-guard.mjs\"",
+            "if": "Bash(git commit:*)",
+            "statusMessage": "Checking commit for attribution / secrets"
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "b2c-cli@b2c-developer-tooling": true,
+    "b2c@b2c-developer-tooling": true
+  }
+}

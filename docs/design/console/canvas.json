@@ -1,0 +1,18 @@
+{
+  "artboards": [
+    { "file": "Main.dc.html", "x": 0, "y": 0, "w": 1280, "h": 940, "title": "Console — ready" },
+    { "file": "ConsoleResult.dc.html", "x": 1360, "y": 0, "w": 1280, "h": 1010, "title": "Console — result (writes on, one blocked)" },
+    { "file": "ConsoleError.dc.html", "x": 2720, "y": 0, "w": 1280, "h": 940, "title": "Console — error (rolled back)" },
+    { "file": "ConsoleDisabled.dc.html", "x": 0, "y": 1220, "w": 1280, "h": 800, "title": "Console — kill switch on + refusal states" },
+    { "file": "InstanceSettings.dc.html", "x": 1360, "y": 1220, "w": 1280, "h": 1040, "title": "Instance Settings" },
+    { "file": "SiteSettings.dc.html", "x": 2720, "y": 1220, "w": 1280, "h": 700, "title": "Site Settings" }
+  ],
+  "annotations": [
+    { "id": "note-context", "x": 0, "y": -180, "w": 620, "text": "B2C 360 Console — BM-context wireframes (v1: Sandbox, Script API, Business Manager context).\n\nThe dark top bar and breadcrumb are SFCC-native Business Manager chrome, shown only for placement — not part of this design. Everything from the Console / Instance Settings / Site Settings tab strip down is the single cartridge. One BM menu action = one permission covers all three tabs." },
+    { "id": "note-result", "x": 1360, "y": -180, "w": 600, "text": "Result panel: return value, captured Logger output, and a Blocked list. Any operation stopped by instance policy is reported here with the line and the setting that blocked it — never a silent no-op. Log output is real-time only; SFCC log retention is short, so this is not a durable audit trail." },
+    { "id": "note-error", "x": 2720, "y": -180, "w": 600, "text": "Error state: message + stack, with the snippet frame separated from engine frames. The engine wraps every run in its own transaction (never trusting an ambient one) so an uncaught error rolls back cleanly." },
+    { "id": "note-disabled", "x": 0, "y": 1040, "w": 640, "text": "Kill switch is checked first and overrides everything. Below it: the other three cases where a run is refused — session no longer authenticated (re-checked every run), missing/invalid CSRF token, and read-only permission. Each refuses with a note, per the reporting rule." },
+    { "id": "note-settings", "x": 1360, "y": 1040, "w": 600, "text": "Instance Settings = OrganizationPreferences (kill switch, four governance toggles, log ceiling, timeout). Site Settings is a thin deep-link to BM's native site-preference editor — it matters once site-context execution ships, which is backlog for v1." }
+  ],
+  "launch": { "view": "canvas" }
+}

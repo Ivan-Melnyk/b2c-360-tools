@@ -1,0 +1,22 @@
+node_modules/
+dist/
+build/
+.env
+.env.*
+!.env.example
+
+# SFCC instance credentials — local-only, never committed (CLAUDE.md secrets rule)
+dw.json
+dw.js
+
+.DS_Store
+*.log
+.vscode/
+.idea/
+
+# Claude Code — personal, per-developer overrides (project settings.json is committed)
+.claude/settings.local.json
+
+# b2c-developer-tooling vendored skill catalog — regenerable from the plugin / agent-sync,
+# not committed (keeps this public repo's diffs legible). Enable the plugin to get them.
+.agents/

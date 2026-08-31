@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "sfcc-dev": {
+      "command": "npx",
+      "args": ["-y", "sfcc-dev-mcp"],
+      "env": {}
+    }
+  }
+}

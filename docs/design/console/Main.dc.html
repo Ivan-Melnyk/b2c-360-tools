@@ -1,0 +1,142 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    body { margin: 0; background: #eef0f3; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, sans-serif; }
+    a { color: #1668b3; text-decoration: none; }
+    a:hover { color: #10508c; text-decoration: underline; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+  </style>
+</helmet>
+
+<div style="width:1280px;margin:0 auto;background:#ffffff;color:#1c2126;">
+
+  <!-- ============ SFCC-native Business Manager chrome (representative only) ============ -->
+  <div style="display:flex;justify-content:space-between;align-items:center;height:44px;padding:0 20px;background:#2b2f36;color:#c9ced6;font-size:13px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span style="font-weight:600;letter-spacing:.2px;">Business Manager</span>
+      <span style="font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:#8b929c;border:1px solid #454b54;border-radius:3px;padding:1px 5px;">native chrome</span>
+    </div>
+    <div style="color:#9aa1ab;">Administration &middot; dev@example.com</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;height:40px;padding:0 20px;border-bottom:1px solid #d6dae1;font-size:12.5px;color:#5b6672;background:#ffffff;">
+    <a href="#">Administration</a><span style="color:#aab0b9;">/</span>
+    <a href="#">B2C 360 Tools</a><span style="color:#aab0b9;">/</span>
+    <span style="color:#1c2126;">Console</span>
+  </div>
+
+  <!-- ============ B2C 360 Tools — one BM menu action, in-app tabs ============ -->
+  <div style="display:flex;gap:2px;padding:0 20px;border-bottom:1px solid #d6dae1;background:#fafbfc;">
+    <div style="padding:13px 14px 11px;font-size:13px;font-weight:600;color:#1668b3;border-bottom:2px solid #1668b3;">Console</div>
+    <div style="padding:13px 14px 11px;font-size:13px;color:#5b6672;">Instance Settings</div>
+    <div style="padding:13px 14px 11px;font-size:13px;color:#5b6672;">Site Settings</div>
+  </div>
+
+  <!-- ============ Console content ============ -->
+  <div style="padding:18px 24px 28px;background:#eef0f3;">
+
+    <!-- toolbar row -->
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px;">
+      <div>
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:#8a929d;margin-bottom:5px;">Execution context</div>
+        <div style="display:inline-flex;align-items:center;gap:8px;padding:7px 10px;background:#ffffff;border:1px solid #c2c8d2;border-radius:5px;font-size:13px;min-width:180px;justify-content:space-between;">
+          <span>Script API</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8a929d" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div style="font-size:11.5px;color:#8a929d;margin-top:5px;">SCAPI Hook, Job step and Service contexts are planned &mdash; not in v1.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;padding-top:18px;">
+        <button style="display:inline-flex;align-items:center;gap:7px;padding:9px 16px;background:#1668b3;color:#ffffff;border:1px solid #10508c;border-radius:5px;font-size:13px;font-weight:600;cursor:pointer;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          Run <span style="opacity:.7;font-weight:400;">&#8984;&#9166;</span>
+        </button>
+        <button style="padding:9px 14px;background:#ffffff;color:#5b6672;border:1px solid #c2c8d2;border-radius:5px;font-size:13px;cursor:pointer;">Clear</button>
+      </div>
+    </div>
+
+    <!-- instance policy strip -->
+    <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 14px;background:#ffffff;border:1px solid #d6dae1;border-radius:6px;margin-bottom:14px;">
+      <span style="font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:#8a929d;margin-right:2px;">Instance policy</span>
+      <span style="display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border:1px solid #d6dae1;border-radius:13px;background:#f1f2f5;font-size:12px;color:#5b6672;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+        Sandbox (Development tier)
+      </span>
+      <span style="display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border:1px solid #d6dae1;border-radius:13px;background:#f1f2f5;font-size:12px;color:#5b6672;">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Writes off
+      </span>
+      <span style="display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border:1px solid #d6dae1;border-radius:13px;background:#f1f2f5;font-size:12px;color:#5b6672;">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Services off
+      </span>
+      <span style="display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border:1px solid #d6dae1;border-radius:13px;background:#f1f2f5;font-size:12px;color:#5b6672;">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Jobs off
+      </span>
+      <span style="display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border:1px solid #d6dae1;border-radius:13px;background:#f1f2f5;font-size:12px;color:#5b6672;">Log ceiling: Warn</span>
+      <span style="display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border:1px solid #d6dae1;border-radius:13px;background:#f1f2f5;font-size:12px;color:#5b6672;">Timeout 15 s</span>
+      <span style="flex:1;"></span>
+      <a href="#" style="font-size:12px;">Change in Instance Settings &rarr;</a>
+    </div>
+
+    <!-- editor -->
+    <div style="border:1px solid #c2c8d2;border-radius:6px;overflow:hidden;margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#2a313d;color:#aeb6c2;font-size:12px;">
+        <span>Script &mdash; untitled</span>
+        <span style="color:#7d8797;">server-side JavaScript (ECMAScript)</span>
+      </div>
+      <div style="display:flex;background:#1f2530;">
+        <pre class="mono" style="margin:0;padding:14px 10px 14px 14px;color:#5b6675;font-size:13px;line-height:22px;text-align:right;user-select:none;border-right:1px solid #313a48;">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12</pre>
+        <pre class="mono" style="margin:0;padding:14px 16px;color:#dfe4ec;font-size:13px;line-height:22px;overflow:auto;flex:1;"><span style="color:#7f9cc4;">var</span> CustomerMgr = <span style="color:#7f9cc4;">require</span>(<span style="color:#9ecb8a;">'dw/customer/CustomerMgr'</span>);
+<span style="color:#7f9cc4;">var</span> Site = <span style="color:#7f9cc4;">require</span>(<span style="color:#9ecb8a;">'dw/system/Site'</span>);
+
+<span style="color:#7f9cc4;">var</span> it = CustomerMgr.queryProfiles(<span style="color:#9ecb8a;">'email != NULL'</span>, <span style="color:#9ecb8a;">'creationDate desc'</span>, <span style="color:#c98a8a;">null</span>);
+<span style="color:#7f9cc4;">var</span> sample = [];
+<span style="color:#7f9cc4;">while</span> (it.hasNext() &amp;&amp; sample.length &lt; <span style="color:#d9a05b;">5</span>) {
+    <span style="color:#7f9cc4;">var</span> p = it.next();
+    sample.push({ no: p.customerNo, email: p.email });
+}
+it.close();
+
+({ site: Site.getCurrent().ID, count: sample.length, sample: sample });</pre>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 12px;background:#2a313d;color:#7d8797;font-size:11.5px;">
+        <span>Ln 12, Col 62 &middot; 12 lines</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.4 7.6 8 9 4.6-1.4 8-4 8-9V6z"/></svg>
+          CSRF token attached &middot; agent session re-checked on every run
+        </span>
+      </div>
+    </div>
+
+    <!-- results (ready / empty) -->
+    <div style="background:#ffffff;border:1px solid #d6dae1;border-radius:6px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-bottom:1px solid #e6e9ee;">
+        <span style="font-size:13px;font-weight:600;">Result</span>
+        <span style="font-size:12px;color:#8a929d;">Ready &mdash; no run yet</span>
+      </div>
+      <div style="padding:40px 16px;text-align:center;color:#8a929d;">
+        <div style="font-size:13px;margin-bottom:6px;">Return value, captured log output, blocked operations and timing appear here after a run.</div>
+        <div style="font-size:12px;">Press <span class="mono" style="background:#f1f2f5;border:1px solid #d6dae1;border-radius:3px;padding:1px 5px;">&#8984;&#9166;</span> to run.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

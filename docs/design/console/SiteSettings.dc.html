@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    body { margin: 0; background: #eef0f3; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, sans-serif; }
+    a { color: #1668b3; text-decoration: none; }
+    a:hover { color: #10508c; text-decoration: underline; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+  </style>
+</helmet>
+
+<div style="width:1280px;margin:0 auto;background:#ffffff;color:#1c2126;">
+
+  <div style="display:flex;justify-content:space-between;align-items:center;height:44px;padding:0 20px;background:#2b2f36;color:#c9ced6;font-size:13px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span style="font-weight:600;">Business Manager</span>
+      <span style="font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:#8b929c;border:1px solid #454b54;border-radius:3px;padding:1px 5px;">native chrome</span>
+    </div>
+    <div style="color:#9aa1ab;">Administration &middot; dev@example.com</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;height:40px;padding:0 20px;border-bottom:1px solid #d6dae1;font-size:12.5px;color:#5b6672;background:#ffffff;">
+    <a href="#">Administration</a><span style="color:#aab0b9;">/</span>
+    <a href="#">B2C 360 Tools</a><span style="color:#aab0b9;">/</span>
+    <span style="color:#1c2126;">Site Settings</span>
+  </div>
+  <div style="display:flex;gap:2px;padding:0 20px;border-bottom:1px solid #d6dae1;background:#fafbfc;">
+    <div style="padding:13px 14px 11px;font-size:13px;color:#5b6672;">Console</div>
+    <div style="padding:13px 14px 11px;font-size:13px;color:#5b6672;">Instance Settings</div>
+    <div style="padding:13px 14px 11px;font-size:13px;font-weight:600;color:#1668b3;border-bottom:2px solid #1668b3;">Site Settings</div>
+  </div>
+
+  <div style="padding:20px 24px 28px;background:#eef0f3;">
+
+    <div style="background:#ffffff;border:1px solid #d6dae1;border-radius:6px;padding:20px;max-width:840px;">
+      <div style="font-size:14px;font-weight:600;margin-bottom:8px;">Per-site policy</div>
+      <div style="font-size:12.5px;color:#5b6672;line-height:1.6;margin-bottom:16px;">
+        The same four controls &mdash; writes, Service Framework calls, job triggering, and the log level ceiling &mdash; can be set per storefront site
+        as real <span class="mono" style="background:#e4e7ec;border-radius:3px;padding:0 4px;">SitePreferences</span>.
+        Business Manager already generates an editor for that preference group, so this tab links straight to it rather than duplicating it.
+      </div>
+
+      <a href="#" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;background:#ffffff;border:1px solid #c2c8d2;border-radius:5px;font-size:12.5px;color:#1c2126;">
+        Open Site Preferences &mdash; &ldquo;B2C 360 Tools&rdquo; group
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5b6672" stroke-width="2"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 13v6H5V6h6"/></svg>
+      </a>
+
+      <div style="display:flex;gap:10px;margin-top:18px;padding:12px 14px;background:#f1f2f5;border:1px solid #d6dae1;border-radius:5px;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5b6672" stroke-width="2" style="flex:none;margin-top:1px;"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8v.5"/></svg>
+        <div style="font-size:12px;color:#5b6672;line-height:1.55;">
+          This page opens under Administration, which has no current-site context &mdash; pick the site in the native screen.
+          Site policy applies only to console runs made in that site&rsquo;s context; <strong>v1 runs in Business Manager context and uses Instance Settings</strong>.
+          Site Settings becomes load-bearing when site-context execution ships (currently backlog).
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

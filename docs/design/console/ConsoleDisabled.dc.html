@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    body { margin: 0; background: #eef0f3; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, sans-serif; }
+    a { color: #1668b3; text-decoration: none; }
+    a:hover { color: #10508c; text-decoration: underline; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+  </style>
+</helmet>
+
+<div style="width:1280px;margin:0 auto;background:#ffffff;color:#1c2126;">
+
+  <div style="display:flex;justify-content:space-between;align-items:center;height:44px;padding:0 20px;background:#2b2f36;color:#c9ced6;font-size:13px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span style="font-weight:600;">Business Manager</span>
+      <span style="font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:#8b929c;border:1px solid #454b54;border-radius:3px;padding:1px 5px;">native chrome</span>
+    </div>
+    <div style="color:#9aa1ab;">Administration &middot; dev@example.com</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;height:40px;padding:0 20px;border-bottom:1px solid #d6dae1;font-size:12.5px;color:#5b6672;background:#ffffff;">
+    <a href="#">Administration</a><span style="color:#aab0b9;">/</span>
+    <a href="#">B2C 360 Tools</a><span style="color:#aab0b9;">/</span>
+    <span style="color:#1c2126;">Console</span>
+  </div>
+  <div style="display:flex;gap:2px;padding:0 20px;border-bottom:1px solid #d6dae1;background:#fafbfc;">
+    <div style="padding:13px 14px 11px;font-size:13px;font-weight:600;color:#1668b3;border-bottom:2px solid #1668b3;">Console</div>
+    <div style="padding:13px 14px 11px;font-size:13px;color:#5b6672;">Instance Settings</div>
+    <div style="padding:13px 14px 11px;font-size:13px;color:#5b6672;">Site Settings</div>
+  </div>
+
+  <div style="padding:18px 24px 28px;background:#eef0f3;">
+
+    <!-- kill switch banner -->
+    <div style="display:flex;gap:14px;padding:16px 18px;background:#fbeae7;border:1px solid #e0a89e;border-radius:6px;margin-bottom:16px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a8291a" stroke-width="2" style="flex:none;margin-top:1px;"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z"/><path d="M12 8v5"/><path d="M12 16.5v.5"/></svg>
+      <div>
+        <div style="font-size:14px;font-weight:600;color:#8f2114;margin-bottom:4px;">The B2C 360 Console is turned off for this instance</div>
+        <div style="font-size:12.5px;color:#7a3126;line-height:1.55;max-width:760px;">
+          The master kill switch in Instance Settings is on. It overrides every other setting &mdash; no script will run until it is turned off.
+          Whoever administers this instance can change it.
+        </div>
+        <div style="margin-top:10px;">
+          <a href="#" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;background:#ffffff;border:1px solid #c2c8d2;border-radius:5px;font-size:12.5px;color:#1c2126;">Open Instance Settings</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- dimmed / inert editor -->
+    <div style="border:1px solid #d6dae1;border-radius:6px;overflow:hidden;margin-bottom:16px;opacity:.5;pointer-events:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#2a313d;color:#aeb6c2;font-size:12px;">
+        <span>Script &mdash; untitled</span>
+        <span style="color:#7d8797;">disabled</span>
+      </div>
+      <div style="display:flex;background:#1f2530;">
+        <pre class="mono" style="margin:0;padding:14px 10px 14px 14px;color:#5b6675;font-size:13px;line-height:22px;text-align:right;border-right:1px solid #313a48;">1
+2
+3</pre>
+        <pre class="mono" style="margin:0;padding:14px 16px;color:#dfe4ec;font-size:13px;line-height:22px;flex:1;">// editor is read-only while the console is off
+var Site = require('dw/system/Site');
+Site.getCurrent().ID;</pre>
+      </div>
+      <div style="padding:8px 12px;background:#2a313d;color:#7d8797;font-size:11.5px;">Run is unavailable</div>
+    </div>
+
+    <!-- other refusal states -->
+    <div style="background:#ffffff;border:1px solid #d6dae1;border-radius:6px;padding:14px 16px;">
+      <div style="font-size:12.5px;font-weight:600;margin-bottom:10px;">A run is also refused &mdash; with a note, never silently &mdash; when:</div>
+      <div style="display:flex;flex-direction:column;gap:9px;font-size:12.5px;color:#5b6672;line-height:1.5;">
+        <div style="display:flex;gap:9px;">
+          <span style="color:#b23222;flex:none;">&bull;</span>
+          <span><strong style="color:#1c2126;">The Business Manager session is no longer authenticated.</strong> Checked with <span class="mono" style="background:#f1f2f5;border-radius:3px;padding:0 4px;">session.isUserAuthenticated()</span> immediately before every run &mdash; never assumed from when the page loaded. The refusal is logged.</span>
+        </div>
+        <div style="display:flex;gap:9px;">
+          <span style="color:#b23222;flex:none;">&bull;</span>
+          <span><strong style="color:#1c2126;">The CSRF token is missing or invalid.</strong> Every run request carries a <span class="mono" style="background:#f1f2f5;border-radius:3px;padding:0 4px;">dw.web.CSRFProtection</span> token; a request without a valid one is rejected before the snippet is read.</span>
+        </div>
+        <div style="display:flex;gap:9px;">
+          <span style="color:#b23222;flex:none;">&bull;</span>
+          <span><strong style="color:#1c2126;">The permission is granted read-only.</strong> One Business Manager permission covers the whole tool; granted as Read, the console and settings are visible but Run and Save are disabled.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+</body>
+</html>
